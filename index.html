@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>TripleApps</title>
-<meta name="description" content="הופכים קבצי אקסל וגיליונות גוגל לממשק אינטראקטיבי באתר שלכם" />
+<meta name="description" content="הופכים קבצי אקסל וגיליונות גוגל לאפליקציית מובייל מותאמת אישית" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -105,14 +105,63 @@
   .hero-ctas { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
 
   .hero-visual { position: relative; z-index: 1; }
-  .hero-visual img {
-    margin: 0 auto;
+  .hero-visual-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-visual-single { flex: 1 1 640px; max-width: 760px; }
+  .hero-visual-single img {
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-card);
-    max-width: 920px;
     width: 100%;
   }
   .hero-caption { text-align: center; color: var(--text-body); font-size: 0.85rem; margin-top: 14px; }
+  .hero-subcaption { text-align: center; color: var(--teal-deep); font-size: 0.8rem; font-weight: 600; margin-top: 10px; }
+
+  /* Packages */
+  .packages { padding: 80px 0; background: var(--bg-soft); }
+  .package-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+  .package-price { font-size: 1.5rem; font-weight: 800; color: var(--dark); margin: 0 0 10px; }
+  .package-price span { font-size: 0.85rem; font-weight: 600; color: var(--text-body); }
+  .package-tag-premium { background: var(--dark); color: #fff; }
+  .package-footnote { text-align: center; color: var(--text-body); font-size: 0.82rem; margin: 30px auto 6px; max-width: 640px; line-height: 1.6; }
+  .package-termslink { text-align: center; margin: 0; }
+  .package-termslink a { color: var(--teal-deep); font-weight: 600; font-size: 0.9rem; }
+  .package-termslink a:hover { text-decoration: underline; }
+  .package-card {
+    background: var(--white);
+    border: 1px solid #EDF2F3;
+    border-radius: var(--radius-md);
+    padding: 30px 26px;
+    box-shadow: var(--shadow-card);
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .package-card.featured { border: 2px solid var(--gold); transform: translateY(-6px); }
+  .package-tag {
+    position: absolute; top: -14px; inset-inline-start: 26px;
+    background: var(--gold); color: var(--dark);
+    font-size: 0.75rem; font-weight: 700;
+    padding: 4px 14px; border-radius: 999px;
+  }
+  .package-platforms {
+    display: flex; gap: 8px; margin-bottom: 14px;
+  }
+  .platform-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.75rem; font-weight: 600; color: var(--teal-deep);
+    background: var(--teal-pale); padding: 4px 10px; border-radius: 999px;
+  }
+  .platform-pill svg { width: 13px; height: 13px; }
+  .package-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+  .package-card p.package-desc { font-size: 0.9rem; line-height: 1.6; color: var(--text-body); margin: 0 0 18px; }
+  .package-features { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .package-features li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.88rem; color: var(--text-body); line-height: 1.5; }
+  .package-features svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; color: var(--teal); }
+  .package-card .btn { justify-content: center; width: 100%; }
 
   /* Features */
   .features { padding: 80px 0; background: var(--white); }
@@ -120,7 +169,7 @@
   .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800; margin-bottom: 12px; }
   .section-head p { font-size: 1rem; color: var(--text-body); line-height: 1.7; }
 
-  .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .feature-card {
     background: var(--white);
     border: 1px solid #EDF2F3;
@@ -235,6 +284,8 @@
     .feature-grid { grid-template-columns: repeat(2, 1fr); }
     .step-grid { grid-template-columns: 1fr; }
     .service-grid { grid-template-columns: 1fr; }
+    .package-grid { grid-template-columns: 1fr; }
+    .package-card.featured { transform: none; }
     .nav-links { display: none; }
   }
   @media (max-width: 640px) {
@@ -263,7 +314,6 @@
     <nav class="nav-links">
       <a href="#features" data-i18n="navServices">שירותים</a>
       <a href="#how" data-i18n="navHow">איך זה עובד</a>
-      <a href="#demo" data-i18n="navDemo">הדגמה</a>
       <a href="#contact" data-i18n="navContact">יצירת קשר</a>
     </nav>
     <div class="nav-right">
@@ -271,7 +321,7 @@
         <button type="button" data-lang="he" class="active">עברית</button>
         <button type="button" data-lang="en">English</button>
       </div>
-      <a class="btn btn-gold" href="mailto:my.triple.app@gmail.com" data-i18n="navCta">קבלת הצעת מחיר</a>
+      <a class="btn btn-gold" href="#packages" data-i18n="navCta">חבילות</a>
     </div>
   </div>
 </header>
@@ -281,21 +331,22 @@
   <section class="hero">
     <div class="hero-blob"></div>
     <div class="wrap hero-inner">
-      <h1 data-i18n="heroTitle">מאקסל <span class="accent">לממשק אינטראקטיבי</span> באתר שלכם</h1>
-      <p class="lead" data-i18n="heroLead">הופכים גיליונות וקבצי מידע לקטלוגים, רשימות ומאגרי מידע נגישים, מעוצבים ונגישים באתר הקיים שלכם — בלי קוד ובלי כאבי ראש.</p>
+      <h1 data-i18n="heroTitle">מרשימת אקסל <span class="accent">לאפליקציית מובייל</span> מותאמת אישית</h1>
+      <p class="lead" data-i18n="heroLead">הופכים את קובץ הנתונים שלכם לאפליקציית מובייל מעוצבת ונוחה לשימוש, עם קטלוג חי ומסונן — בלי קוד ובלי כאבי ראש.</p>
       <div class="hero-ctas">
-        <a class="btn btn-outline" href="demo/" target="_blank" rel="noopener" data-i18n="heroCtaDemo">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z" fill="currentColor" stroke="none"/></svg>
-          לצפייה בהדגמה
-        </a>
         <a class="btn btn-gold" href="mailto:my.triple.app@gmail.com" data-i18n="heroCtaQuote">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           קבלת הצעת מחיר
         </a>
       </div>
-      <div class="hero-visual" id="demo">
-        <img src="assets/excel-to-catalog.png" alt="Excel file transforming into an interactive course catalog" />
-        <p class="hero-caption" data-i18n="heroCaption">דוגמה אמיתית: מגיליון אקסל לקטלוג חוגים חי ומסונן, תוך דקות.</p>
+      <div class="hero-visual">
+        <div class="hero-visual-row">
+          <div class="hero-visual-single">
+            <img src="assets/excel-to-app.png" alt="Excel file transforming into a custom mobile app" />
+          </div>
+        </div>
+        <p class="hero-caption" data-i18n="heroCaption">דוגמה להמחשה: מרשימת אקסל לאפליקציית מובייל חיה ומסוננת, תוך דקות.</p>
+        <p class="hero-subcaption" data-i18n="heroMobileNote">אפליקציית Android עצמאית, מותאמת לעסק שלכם</p>
       </div>
     </div>
   </section>
@@ -312,25 +363,17 @@
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
           </div>
-          <h3 data-i18n="feat1Title">הטמעה פשוטה באתר קיים</h3>
-          <p data-i18n="feat1Desc">שורת קוד אחת בלבד כ-iframe מוכן, מתאים ל-WordPress, Wix, Webflow, Shopify או כל אתר HTML.</p>
-          <span class="feature-badge"><span class="dot"></span><span data-i18n="feat1Badge">סנכרון נתונים אוטומטי</span></span>
+          <h3 data-i18n="feat1Title">התקנה מהירה, בלי חנות אפליקציות</h3>
+          <p data-i18n="feat1Desc">מקבלים קובץ APK מוכן, שמתקינים ישירות על המכשיר — בלי להמתין לאישור חנות. שדרוג לפרסום מלא בחנות Google Play אפשרי בחבילת Premium.</p>
+          <span class="feature-badge"><span class="dot"></span><span data-i18n="feat1Badge">מוכן להתקנה תוך ימים, לא שבועות</span></span>
         </div>
         <div class="feature-card">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="14" cy="8.5" r="1" fill="currentColor"/><circle cx="16" cy="13" r="1.1" fill="currentColor"/></svg>
           </div>
           <h3 data-i18n="feat2Title">עיצוב בהתאם למותג שלכם</h3>
-          <p data-i18n="feat2Desc">התאמה אישית של גוני המותג, פלטת הצבעים, כפתורי הפעולה וסגנון הכרטיסיות, בלי לפגוע בזהות האתר שלכם.</p>
+          <p data-i18n="feat2Desc">התאמה אישית של גוני המותג, פלטת הצבעים, כפתורי הפעולה וסגנון הכרטיסיות, בלי לפגוע בזהות העסק שלכם.</p>
           <span class="feature-badge"><span class="dot"></span><span data-i18n="feat2Badge">Pixel-Perfect Design</span></span>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><rect x="18" y="8" width="4" height="10" rx="1"/><path d="M6 18h6"/></svg>
-          </div>
-          <h3 data-i18n="feat3Title">התאמה למחשב ולמובייל</h3>
-          <p data-i18n="feat3Desc">רספונסיביות מלאה לכל גודל מסך, שבאה לידי ביטוי ברכיבי הטאצ', ובממשק טבעי לתפעול בכל פלטפורמה.</p>
-          <span class="feature-badge"><span class="dot"></span><span data-i18n="feat3Badge">חוויית Touch טבעית</span></span>
         </div>
         <div class="feature-card">
           <div class="feature-icon">
@@ -338,7 +381,7 @@
           </div>
           <h3 data-i18n="feat4Title">חיפוש וסינון מידע בזמן אמת</h3>
           <p data-i18n="feat4Desc">מנוע חיפוש מהיר ומסננים לפי קטגוריות, תאריכים, מחירים וכיוצא באלה, שעוזר למשתמש למצוא את המידע המבוקש בשניה.</p>
-          <span class="feature-badge"><span class="dot"></span><span data-i18n="feat4Badge">מהירות סינון ממוצעת: 50ms&gt;</span></span>
+          <span class="feature-badge"><span class="dot"></span><span data-i18n="feat4Badge">סינון מיידי, בלי רענון דף</span></span>
         </div>
       </div>
     </div>
@@ -363,8 +406,8 @@
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
-          <h3 data-i18n="step2Title">אנחנו מעצבים ומפתחים את הממשק</h3>
-          <p data-i18n="step2Desc">אנו מאפיינים את חווית המשתמש, מתאימים את העיצוב בצורה מדויקת לצבעי האתר והגופנים שלכם, ומקימים מנגנון סינון וחיפוש קל ומהיר.</p>
+          <h3 data-i18n="step2Title">אנחנו מעצבים ומפתחים את האפליקציה</h3>
+          <p data-i18n="step2Desc">אנו מאפיינים את חווית המשתמש, מתאימים את העיצוב בצורה מדויקת לצבעי המותג והגופנים שלכם, ומקימים מנגנון סינון וחיפוש קל ומהיר.</p>
           <span class="step-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
             <span data-i18n="step2Badge">התאמה רספונסיבית קצרה לכל מסך</span>
@@ -372,14 +415,85 @@
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
-          <h3 data-i18n="step3Title">מקבלים רכיב מוכן להטמעה</h3>
-          <p data-i18n="step3Desc">להטמעה פשוטה בכל אתר. בעתיד, כאשר אתם מעדכנים את האקסל — האתר מתעדכן אוטומטית!</p>
+          <h3 data-i18n="step3Title">מקבלים קובץ APK מוכן להתקנה</h3>
+          <p data-i18n="step3Desc">מתקינים על המכשיר ומתחילים להשתמש. כשתרצו לעדכן את התוכן, שולחים לנו גרסה מעודכנת של הקובץ, ואנחנו מכינים עבורכם קובץ APK מעודכן.</p>
           <span class="step-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
             <span data-i18n="step3Badge">עדכון תכנים ללא תלות בתכנות</span>
           </span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="packages" id="packages">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="packagesEyebrow">חבילות והתאמה</span>
+        <h2 data-i18n="packagesTitle">בחרו את החבילה המתאימה לכם</h2>
+        <p data-i18n="packagesLead">שלושה מסלולים בהיקף עבודה קבוע וידוע מראש — מאפליקציית רשימה בסיסית, עם מסך פרטים לכל פריט, ועד גרסה מוכנה לפרסום בחנות Google Play.</p>
+      </div>
+      <div class="package-grid">
+
+        <div class="package-card">
+          <div class="package-platforms">
+            <span class="platform-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+              <span data-i18n="platformAndroid">Android</span>
+            </span>
+          </div>
+          <h3 data-i18n="pkg1Title">אפליקציית מובייל בסיסית</h3>
+          <p class="package-price"><span data-i18n="priceFrom">החל מ-</span>3,400 ₪</p>
+          <p class="package-desc" data-i18n="pkg1Desc">אפליקציית Android עצמאית המציגה את הרשימה שלכם בעיצוב מודרני, עם קובץ APK להתקנה ישירה.</p>
+          <ul class="package-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pkg1Feat1">עד 100 רשומות, עד 8 שדות מידע לכל רשומה</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pkg1Feat2">חיפוש וסינון מהירים בתוך האפליקציה</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="commonFeatNote">המרה חד־פעמית של קובץ הנתונים (ללא סנכרון אוטומטי)</span></li>
+          </ul>
+          <a class="btn btn-outline" href="mailto:my.triple.app@gmail.com" data-i18n="pkgCta">קבלת הצעת מחיר</a>
+        </div>
+
+        <div class="package-card featured">
+          <span class="package-tag" data-i18n="pkg3Tag">הכי פופולרי</span>
+          <div class="package-platforms">
+            <span class="platform-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+              <span data-i18n="platformAndroid">Android</span>
+            </span>
+          </div>
+          <h3 data-i18n="pkg3Title">אפליקציה עם מסכי פרטים</h3>
+          <p class="package-price"><span data-i18n="priceFrom">החל מ-</span>6,400 ₪</p>
+          <p class="package-desc" data-i18n="pkg3Desc">בנוסף לרשימה, כל פריט נפתח למסך פרטים מורחב משלו — מתאים לקטלוגים עשירים שדורשים יותר מידע.</p>
+          <ul class="package-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pkg3Feat1">כל מה שיש באפליקציה הבסיסית</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pkg3Feat2">מסך פרטים מלא לכל פריט ברשימה</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pkg3Feat3">לא כולל פרסום בחנות Google Play</span></li>
+          </ul>
+          <a class="btn btn-gold" href="mailto:my.triple.app@gmail.com" data-i18n="pkgCta">קבלת הצעת מחיר</a>
+        </div>
+
+        <div class="package-card">
+          <span class="package-tag package-tag-premium" data-i18n="pkg4Tag">Premium</span>
+          <div class="package-platforms">
+            <span class="platform-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+              <span data-i18n="platformAndroid">Android</span>
+            </span>
+          </div>
+          <h3 data-i18n="pkg4Title">Premium — מוכן לפרסום בחנות</h3>
+          <p class="package-price"><span data-i18n="priceFrom">החל מ-</span>9,900 ₪</p>
+          <p class="package-desc" data-i18n="pkg4Desc">כל מה שיש באפליקציה עם מסכי פרטים, בתוספת הכנה והגשה לפרסום בחנות Google Play.</p>
+          <ul class="package-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pkg4Feat1">כל מה שיש באפליקציה עם מסכי פרטים</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pkg4Feat2">בניית קובץ AAB ומילוי טפסי החנות (פרטיות ודירוג תוכן)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pkg4Feat3">הגשה לבדיקת Google Play (גיוס בודקים ואישור החנות באחריות הלקוח)</span></li>
+          </ul>
+          <a class="btn btn-outline" href="mailto:my.triple.app@gmail.com" data-i18n="pkgCta">קבלת הצעת מחיר</a>
+        </div>
+
+      </div>
+      <p class="package-footnote" data-i18n="packageFootnote">כל המחירים הם החל מ-, לפני מע״מ, עבור עד 100 רשומות. ההצעה הסופית תיקבע בהתאם למבנה הנתונים, מורכבות העיצוב והפונקציונליות הנדרשת.</p>
+      <p class="package-termslink"><a href="terms.html" data-i18n="packageTermsLink">לצפייה במפרט השירות המלא, כולל כל הסייגים וההגבלות ←</a></p>
     </div>
   </section>
 
@@ -395,17 +509,17 @@
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0-1.4l-1.6-1.6a1 1 0 0 0-1.4 0L3 12v4h4l8.7-8.7z"/><path d="M11 5l4 4"/></svg>
           </div>
-          <h3 data-i18n="service1Title">תחזוקה ושדרוג מערכות קיימות</h3>
-          <p data-i18n="service1Desc">שיפור ביצועים, ריענון קוד ועיצוב, איחוד ועדכון גרסאות לאפליקציות ואתרים קיימים, ויישום הדרוש לאופטימיזציה וטכנולוגיות עדכניות.</p>
-          <span class="service-badge" data-i18n="service1Badge">Performance &amp; Refactoring</span>
+          <h3 data-i18n="service1Title">תחזוקה ושיפור לאפליקציות מובייל קיימות</h3>
+          <p data-i18n="service1Desc">יש לכם אפליקציה קיימת עם קוד מורכב, וצריך תיקון באג או תוספת קטנה? אני נכנס לקוד הקיים, מבצע את השינוי המדויק שצריך, ודואג שהאפליקציה תמשיך לרוץ חלק.</p>
+          <span class="service-badge" data-i18n="service1Badge">תיקון תקלות ושיפור ביצועים</span>
         </div>
         <div class="service-card">
           <div class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
           </div>
           <h3 data-i18n="service2Title">פיתוח אפליקציות מובייל</h3>
-          <p data-i18n="service2Desc">אפליקציות ייעודיות ל-iOS ול-Android עבור קהילות, עסקים ואירועים, עם חוויית שימוש מלוטשת וממשקים שמתחברים למערכות הניהול שלכם.</p>
-          <span class="service-badge" data-i18n="service2Badge">Native &amp; Cross-Platform</span>
+          <p data-i18n="service2Desc">אפליקציה מלאה לאנדרואיד ול-iPhone, מותאמת אישית לעסק שלכם — כולל ניווט ומיקום, התראות, וחיבור למכשירים חיצוניים כמו Bluetooth ו-NFC. ניסיון מוכח באפליקציות שמשרתות מאות אלפי משתמשים, בהן גם פרויקטים בתחום הרפואי.</p>
+          <span class="service-badge" data-i18n="service2Badge">מאות אלפי משתמשים בפועל</span>
         </div>
       </div>
     </div>
@@ -413,7 +527,7 @@
 
   <section class="wrap" id="contact">
     <div class="cta-band">
-      <h2 data-i18n="ctaTitle">מוכנים להפוך את הגיליון שלכם לאתר חי?</h2>
+      <h2 data-i18n="ctaTitle">מוכנים להפוך את הרשימה שלכם לאפליקציית מובייל?</h2>
       <p data-i18n="ctaLead">ספרו לנו קצת על המידע שתרצו להציג, ונחזור אליכם עם הצעה מסודרת תוך יום עסקים.</p>
       <a class="btn btn-gold" href="mailto:my.triple.app@gmail.com" data-i18n="ctaButton">כתבו לנו: my.triple.app@gmail.com</a>
     </div>
@@ -432,11 +546,12 @@
         </svg>
         <span class="brand-name">TripleApps</span>
       </div>
-      <p class="footer-tagline" data-i18n="footerTagline">הופכים גיליונות נתונים לממשקים אינטראקטיביים, מעוצבים ומהירים — בתוך האתר שלכם.</p>
+      <p class="footer-tagline" data-i18n="footerTagline">הופכים גיליונות נתונים לאפליקציות מובייל מעוצבות, מהירות ונוחות לשימוש.</p>
     </div>
     <div class="footer-contact">
       <span data-i18n="footerContactLabel">יצירת קשר</span>
       <a href="mailto:my.triple.app@gmail.com">my.triple.app@gmail.com</a>
+      <a href="terms.html" data-i18n="footerTermsLink">תנאי שירות</a>
     </div>
   </div>
   <div class="footer-bottom" data-i18n="footerBottom">© 2026 TripleApps. כל הזכויות שמורות.</div>
@@ -445,65 +560,117 @@
 <script>
 const translations = {
   he: {
-    navServices: "שירותים", navHow: "איך זה עובד", navDemo: "הדגמה", navContact: "יצירת קשר", navCta: "קבלת הצעת מחיר",
-    heroTitle: 'מאקסל <span class="accent">לממשק אינטראקטיבי</span> באתר שלכם',
-    heroLead: "הופכים גיליונות וקבצי מידע לקטלוגים ורשימות מעוצבים ונגישים, ישירות באתר הקיים שלכם — בלי קוד ובלי כאבי ראש.",
-    heroCtaDemo: "לצפייה בהדגמה", heroCtaQuote: "קבלת הצעת מחיר",
-    heroCaption: "דוגמה להמחשה: מגיליון אקסל לקטלוג קורסים חי ומסונן, תוך דקות.",
+    navServices: "שירותים", navHow: "איך זה עובד", navContact: "יצירת קשר", navCta: "חבילות",
+    heroTitle: 'מרשימת אקסל <span class="accent">לאפליקציית מובייל</span> מותאמת אישית',
+    heroLead: "הופכים את קובץ הנתונים שלכם לאפליקציית מובייל מעוצבת ונוחה לשימוש, עם קטלוג חי ומסונן — בלי קוד ובלי כאבי ראש.",
+    heroCtaQuote: "קבלת הצעת מחיר",
+    heroCaption: "דוגמה להמחשה: מרשימת אקסל לאפליקציית מובייל חיה ומסוננת, תוך דקות.",
+    heroMobileNote: "אפליקציית Android עצמאית, מותאמת לעסק שלכם",
     featEyebrow: "למה TripleApps?",
     featTitle: "כל היתרונות של אפליקציה מודרנית — בלי לוותר על האקסל",
     featLead: "המערכת שומרת על נוחות הניהול בגיליון המוכר לכם, ומעניקה למשתמשים שלכם חוויית גלישה חלקה, מהירה ומעוצבת.",
-    feat1Title: "הטמעה פשוטה באתר קיים", feat1Desc: "שורת קוד אחת בלבד כ-iframe מוכן, מתאים ל-WordPress, Wix, Webflow, Shopify או כל אתר HTML.", feat1Badge: "עדכון קל בכל שינוי",
-    feat2Title: "עיצוב בהתאם למותג שלכם", feat2Desc: "התאמה אישית של גוני המותג, פלטת הצבעים, כפתורי הפעולה וסגנון הכרטיסיות, בלי לפגוע בזהות האתר שלכם.", feat2Badge: "Pixel-Perfect Design",
-    feat3Title: "התאמה למחשב ולמובייל", feat3Desc: "רספונסיביות מלאה לכל גודל מסך, שבאה לידי ביטוי ברכיבי הטאצ', ובממשק טבעי לתפעול בכל פלטפורמה.", feat3Badge: "חוויית Touch טבעית",
+    feat1Title: "התקנה מהירה, בלי חנות אפליקציות", feat1Desc: "מקבלים קובץ APK מוכן, שמתקינים ישירות על המכשיר — בלי להמתין לאישור חנות. שדרוג לפרסום מלא בחנות Google Play אפשרי בחבילת Premium.", feat1Badge: "מוכן להתקנה תוך ימים, לא שבועות",
+    feat2Title: "עיצוב בהתאם למותג שלכם", feat2Desc: "התאמה אישית של גוני המותג, פלטת הצבעים, כפתורי הפעולה וסגנון הכרטיסיות, בלי לפגוע בזהות העסק שלכם.", feat2Badge: "Pixel-Perfect Design",
     feat4Title: "חיפוש וסינון מידע בזמן אמת", feat4Desc: "מנוע חיפוש מהיר ומסננים לפי קטגוריות, תאריכים, מחירים וכיוצא באלה, שעוזר למשתמש למצוא את המידע המבוקש בשניה.", feat4Badge: "סינון מיידי, בלי רענון דף",
     howEyebrow: "מתודולוגיית עבודה",
     howTitle: "שלושה צעדים ממסמך לאפליקציה חיה",
     howLead: "תהליך מהיר, פשוט ומדויק, ללא צורך בידע טכני מצידכם.",
     step1Title: "שולחים לנו את קובץ האקסל", step1Desc: "מעבירים אלינו את קובץ הנתונים (Google או Excel Sheets) המכיל את המידע שברצונכם להציג: עובדות, תיאורים, קטגוריות, פרטים וקישורים.", step1Badge: "תמיכה ב-XLSX, CSV, Google Sheets API",
-    step2Title: "אנחנו מעצבים ומפתחים את הממשק", step2Desc: "אנו מאפיינים את חווית המשתמש, מתאימים את העיצוב בצורה מדויקת לצבעי האתר והגופנים שלכם, ומקימים מנגנון סינון וחיפוש קל ומהיר.", step2Badge: "התאמה רספונסיבית קצרה לכל מסך",
-    step3Title: "מקבלים רכיב מוכן להטמעה", step3Desc: "להטמעה פשוטה בכל אתר. כשתרצו לעדכן את התוכן, פשוט שולחים לנו גרסה מעודכנת של הקובץ, ואנחנו מרעננים עבורכם את הרכיב במהירות.", step3Badge: "עדכון תכנים ללא תלות בתכנות",
+    step2Title: "אנחנו מעצבים ומפתחים את האפליקציה", step2Desc: "אנו מאפיינים את חווית המשתמש, מתאימים את העיצוב בצורה מדויקת לצבעי המותג והגופנים שלכם, ומקימים מנגנון סינון וחיפוש קל ומהיר.", step2Badge: "התאמה רספונסיבית קצרה לכל מסך",
+    step3Title: "מקבלים קובץ APK מוכן להתקנה", step3Desc: "מתקינים על המכשיר ומתחילים להשתמש. כשתרצו לעדכן את התוכן, שולחים לנו גרסה מעודכנת של הקובץ, ואנחנו מכינים עבורכם קובץ APK מעודכן.", step3Badge: "עדכון תכנים ללא תלות בתכנות",
+    packagesEyebrow: "חבילות והתאמה",
+    packagesTitle: "בחרו את החבילה המתאימה לכם",
+    packagesLead: "שלושה מסלולים בהיקף עבודה קבוע וידוע מראש — מאפליקציית רשימה בסיסית, עם מסך פרטים לכל פריט, ועד גרסה מוכנה לפרסום בחנות Google Play.",
+    platformAndroid: "Android",
+    priceFrom: "החל מ-",
+    pkgCta: "קבלת הצעת מחיר",
+    pkg1Title: "אפליקציית מובייל בסיסית",
+    pkg1Desc: "אפליקציית Android עצמאית המציגה את הרשימה שלכם בעיצוב מודרני, עם קובץ APK להתקנה ישירה.",
+    pkg1Feat1: "עד 100 רשומות, עד 8 שדות מידע לכל רשומה",
+    pkg1Feat2: "חיפוש וסינון מהירים בתוך האפליקציה",
+    commonFeatNote: "המרה חד־פעמית של קובץ הנתונים (ללא סנכרון אוטומטי)",
+    pkg3Tag: "הכי פופולרי",
+    pkg3Title: "אפליקציה עם מסכי פרטים",
+    pkg3Desc: "בנוסף לרשימה, כל פריט נפתח למסך פרטים מורחב משלו — מתאים לקטלוגים עשירים שדורשים יותר מידע.",
+    pkg3Feat1: "כל מה שיש באפליקציה הבסיסית",
+    pkg3Feat2: "מסך פרטים מלא לכל פריט ברשימה",
+    pkg3Feat3: "לא כולל פרסום בחנות Google Play",
+    pkg4Tag: "Premium",
+    pkg4Title: "Premium — מוכן לפרסום בחנות",
+    pkg4Desc: "כל מה שיש באפליקציה עם מסכי פרטים, בתוספת הכנה והגשה לפרסום בחנות Google Play.",
+    pkg4Feat1: "כל מה שיש באפליקציה עם מסכי פרטים",
+    pkg4Feat2: "בניית קובץ AAB ומילוי טפסי החנות (פרטיות ודירוג תוכן)",
+    pkg4Feat3: "הגשה לבדיקת Google Play (גיוס בודקים ואישור החנות באחריות הלקוח)",
+    packageFootnote: "כל המחירים הם החל מ-, לפני מע״מ, עבור עד 100 רשומות. ההצעה הסופית תיקבע בהתאם למבנה הנתונים, מורכבות העיצוב והפונקציונליות הנדרשת.",
+    packageTermsLink: "לצפייה במפרט השירות המלא, כולל כל הסייגים וההגבלות ←",
     studioEyebrow: "סטודיו דיגיטלי מקיף",
     studioTitle: "פתרונות פיתוח נוספים ב-TripleApps",
     studioLead: "מעבר להמרת גיליונות ומאגרי מידע, אנו מציעים גם שירותי פיתוח מלאים ברוח הסטודיו שלנו — מחברת פיתוח מוצרים דיגיטליים מקצה לקצה.",
-    service1Title: "תחזוקה ושיפור לאפליקציות ואתרים קיימים", service1Desc: "יש לכם אפליקציה או אתר קיימים שמרגישים איטיים, ישנים או עם תקלות? אני מטפל בתיקון הבאגים, מרענן את העיצוב ודואג שהמוצר ימשיך לרוץ חלק גם כשהוא גדל.", service1Badge: "תיקון תקלות ושיפור ביצועים",
+    service1Title: "תחזוקה ושיפור לאפליקציות מובייל קיימות", service1Desc: "יש לכם אפליקציה קיימת עם קוד מורכב, וצריך תיקון באג או תוספת קטנה? אני נכנס לקוד הקיים, מבצע את השינוי המדויק שצריך, ודואג שהאפליקציה תמשיך לרוץ חלק.", service1Badge: "תיקון תקלות ושיפור ביצועים",
     service2Title: "פיתוח אפליקציות מובייל", service2Desc: "אפליקציה מלאה לאנדרואיד ול-iPhone, מותאמת אישית לעסק שלכם — כולל ניווט ומיקום, התראות, וחיבור למכשירים חיצוניים כמו Bluetooth ו-NFC. ניסיון מוכח באפליקציות שמשרתות מאות אלפי משתמשים, בהן גם פרויקטים בתחום הרפואי.", service2Badge: "מאות אלפי משתמשים בפועל",
-    ctaTitle: "מוכנים להפוך את הגיליון שלכם לאתר חי?",
+    ctaTitle: "מוכנים להפוך את הרשימה שלכם לאפליקציית מובייל?",
     ctaLead: "ספרו לנו קצת על המידע שתרצו להציג, ונחזור אליכם עם הצעה מסודרת תוך יום עסקים.",
     ctaButton: "כתבו לנו: my.triple.app@gmail.com",
-    footerTagline: "הופכים גיליונות נתונים לממשקים אינטראקטיביים, מעוצבים ומהירים — בתוך האתר שלכם.",
+    footerTagline: "הופכים גיליונות נתונים לאפליקציות מובייל מעוצבות, מהירות ונוחות לשימוש.",
     footerContactLabel: "יצירת קשר",
+    footerTermsLink: "תנאי שירות",
     footerBottom: "© 2026 TripleApps. כל הזכויות שמורות.",
   },
   en: {
-    navServices: "Services", navHow: "How it works", navDemo: "Demo", navContact: "Contact", navCta: "Get a quote",
-    heroTitle: 'From Excel <span class="accent">to an interactive interface</span> on your site',
-    heroLead: "We turn spreadsheets and data files into beautifully designed, accessible catalogs and directories, right inside your existing website — no code, no headaches.",
-    heroCtaDemo: "See a live demo", heroCtaQuote: "Get a quote",
-    heroCaption: "An illustrative example: from an Excel sheet to a live, filterable course catalog, in minutes.",
+    navServices: "Services", navHow: "How it works", navContact: "Contact", navCta: "Packages",
+    heroTitle: 'From an Excel list <span class="accent">to a custom mobile app</span>',
+    heroLead: "We turn your data file into a beautifully designed, easy-to-use mobile app with a live, filterable catalog — no code, no headaches.",
+    heroCtaQuote: "Get a quote",
+    heroCaption: "An illustrative example: from an Excel list to a live, filterable mobile app, in minutes.",
+    heroMobileNote: "A standalone Android app, custom-built for your business",
     featEyebrow: "Why TripleApps?",
     featTitle: "All the benefits of a modern app — without giving up your spreadsheet",
     featLead: "The system keeps the convenience of the spreadsheet you already know, while giving your users a smooth, fast, polished browsing experience.",
-    feat1Title: "Simple embed into your existing site", feat1Desc: "One line of code as a ready-made iframe — works with WordPress, Wix, Webflow, Shopify, or any HTML site.", feat1Badge: "Easy updates, anytime",
-    feat2Title: "Design matched to your brand", feat2Desc: "Custom brand colors, palette, call-to-action buttons and card styling, without compromising your site's identity.", feat2Badge: "Pixel-perfect design",
-    feat3Title: "Works on desktop and mobile", feat3Desc: "Fully responsive at every screen size, with natural touch interactions and a layout that feels native on any device.", feat3Badge: "Natural touch experience",
+    feat1Title: "Fast install, no app store needed", feat1Desc: "You get a ready-made APK file that installs directly on the device — no waiting for store approval. Upgrading to full Google Play publishing is available with the Premium package.", feat1Badge: "Ready to install in days, not weeks",
+    feat2Title: "Design matched to your brand", feat2Desc: "Custom brand colors, palette, call-to-action buttons and card styling, without compromising your business's identity.", feat2Badge: "Pixel-perfect design",
     feat4Title: "Real-time search and filtering", feat4Desc: "A fast search engine and filters by category, date, price and more, so users find what they need in a second.", feat4Badge: "Instant filtering, no page reload",
     howEyebrow: "Our process",
     howTitle: "Three steps from spreadsheet to live app",
     howLead: "A fast, simple and precise process — no technical knowledge required on your end.",
     step1Title: "Send us your spreadsheet", step1Desc: "Share the data file (Google or Excel Sheets) with the information you want to display: items, descriptions, categories, details and links.", step1Badge: "XLSX, CSV, Google Sheets API support",
-    step2Title: "We design and build the interface", step2Desc: "We map the user experience and match the design precisely to your site's colors and fonts, and build a fast, easy filtering and search mechanism.", step2Badge: "Responsive fit for every screen",
-    step3Title: "You get a ready-to-embed component", step3Desc: "Simple to embed on any site. Whenever you'd like to update the content, just send us a refreshed version of the file, and we'll update the component for you quickly.", step3Badge: "Content updates, no coding needed",
+    step2Title: "We design and build the app", step2Desc: "We map the user experience and match the design precisely to your brand's colors and fonts, and build a fast, easy filtering and search mechanism.", step2Badge: "Responsive fit for every screen",
+    step3Title: "You get a ready-to-install APK", step3Desc: "Install it on your device and start using it. Whenever you'd like to update the content, send us a refreshed version of the file, and we'll prepare an updated APK for you.", step3Badge: "Content updates, no coding needed",
+    packagesEyebrow: "Packages & options",
+    packagesTitle: "Choose the package that's right for you",
+    packagesLead: "Three tracks with a fixed, known-in-advance scope of work — from a basic list app, to a detail screen for every item, to a version ready for Google Play publishing.",
+    platformAndroid: "Android",
+    priceFrom: "From ",
+    pkgCta: "Get a quote",
+    pkg1Title: "Basic mobile app",
+    pkg1Desc: "A standalone Android app displaying your list in a modern design, with a direct-install APK.",
+    pkg1Feat1: "Up to 100 records, up to 8 fields per record",
+    pkg1Feat2: "Fast search and filtering inside the app",
+    commonFeatNote: "A one-time conversion of your data file (no automatic sync)",
+    pkg3Tag: "Most popular",
+    pkg3Title: "App with detail screens",
+    pkg3Desc: "On top of the list, every item opens its own expanded detail screen — great for rich catalogs that need more information.",
+    pkg3Feat1: "Everything in the basic app",
+    pkg3Feat2: "A full detail screen for every item in the list",
+    pkg3Feat3: "Does not include Google Play publishing",
+    pkg4Tag: "Premium",
+    pkg4Title: "Premium — store ready",
+    pkg4Desc: "Everything in the detail-screens app, plus preparing and submitting the app for Google Play publishing.",
+    pkg4Feat1: "Everything in the detail-screens app",
+    pkg4Feat2: "Building the AAB file and filling out store forms (privacy & content rating)",
+    pkg4Feat3: "Submission for Google Play review (recruiting testers and store approval are the client's responsibility)",
+    packageFootnote: "All prices are starting prices, before VAT, for up to 100 records. The final quote depends on your data structure, design complexity and required functionality.",
+    packageTermsLink: "View the full service specification, including all exclusions and limits →",
     studioEyebrow: "A full-service digital studio",
     studioTitle: "More development solutions at TripleApps",
     studioLead: "Beyond converting spreadsheets and data into living web components, we offer full development services in the spirit of our studio — an end-to-end digital product company.",
-    service1Title: "Maintenance & improvements for existing apps and sites", service1Desc: "Is your existing app or site feeling slow, outdated, or buggy? I fix the issues, refresh the design, and make sure your product keeps running smoothly as it grows.", service1Badge: "Bug fixes &amp; performance",
+    service1Title: "Maintenance & improvements for existing mobile apps", service1Desc: "Do you have an existing app with complex code that needs a bug fix or a small addition? I dive into the existing codebase, make the exact change you need, and make sure the app keeps running smoothly.", service1Badge: "Bug fixes &amp; performance",
     service2Title: "Mobile app development", service2Desc: "A complete Android and iPhone app, custom-built for your business — including maps and location, notifications, and connections to external devices like Bluetooth and NFC. Proven experience building apps that serve hundreds of thousands of real users, including projects in the medical field.", service2Badge: "Hundreds of thousands of real users",
-    ctaTitle: "Ready to turn your spreadsheet into a live site?",
+    ctaTitle: "Ready to turn your list into a mobile app?",
     ctaLead: "Tell us a bit about the data you'd like to display, and we'll get back to you with a clear proposal within one business day.",
     ctaButton: "Email us: my.triple.app@gmail.com",
-    footerTagline: "We turn data spreadsheets into interactive, polished, fast interfaces — right inside your website.",
+    footerTagline: "We turn data spreadsheets into beautifully designed, fast, user-friendly mobile apps.",
     footerContactLabel: "Contact",
+    footerTermsLink: "Terms of Service",
     footerBottom: "© 2026 TripleApps. All rights reserved.",
   },
 };
